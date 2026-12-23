@@ -1,0 +1,12 @@
+[package]
+name = "gateway"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+commun.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+tracing.workspace = true

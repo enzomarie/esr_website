@@ -1,0 +1,73 @@
+x-service: &service
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: esr
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans le fichier .env}
+      POSTGRES_DB: esr
+    volumes:
+      - donnees:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U esr"]
+      interval: 5s
+      retries: 10
+
+  gateway:
+    <<: *service
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: gateway
+    ports:
+      - "127.0.0.1:3000:3000" # pour le développement uniquement
+
+  auth:
+    <<: *service
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: auth
+
+  catalogue:
+    <<: *service
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: catalogue
+    environment:
+      DATABASE_URL: postgres://esr:${POSTGRES_PASSWORD}@postgres/esr?options=-csearch_path%3Dcatalogue
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  commandes:
+    <<: *service
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: commandes
+    environment:
+      DATABASE_URL: postgres://esr:${POSTGRES_PASSWORD}@postgres/esr?options=-csearch_path%3Dcommandes
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    <<: *service
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - gateway
+
+volumes:
+  donnees:

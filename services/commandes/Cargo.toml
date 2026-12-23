@@ -1,0 +1,14 @@
+[package]
+name = "commandes"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+chrono.workspace = true
+commun.workspace = true
+rust_xlsxwriter.workspace = true
+serde.workspace = true
+sqlx.workspace = true
+tokio.workspace = true

@@ -1,0 +1,10 @@
+[package]
+name = "auth"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+commun.workspace = true
+tokio.workspace = true
