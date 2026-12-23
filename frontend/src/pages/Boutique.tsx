@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-type Produit = { id: number; nom: string; prix_centimes: number };
+type Produit = { id: number; nom: string; prix: number };
 
 export default function Boutique() {
   const [produits, setProduits] = useState<Produit[]>([]);
@@ -25,7 +25,7 @@ export default function Boutique() {
       <ul>
         {produits.map((p) => (
           <li key={p.id}>
-            {p.nom} : {(p.prix_centimes / 100).toFixed(2)} €
+            {p.nom} : {(p.prix).toFixed(2)} €
           </li>
         ))}
       </ul>

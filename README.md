@@ -18,4 +18,4 @@ Développement du frontend (Node.js requis) : `cd frontend && npm install && npm
 
 ## Ajouter un produit de test
     docker compose exec postgres psql -U esr -c \
-      "INSERT INTO catalogue.produits (nom, prix_centimes) VALUES ('Pommes', 150);"
+      "INSERT INTO catalogue.produits (nom, prix) VALUES ('Pommes', 150);"

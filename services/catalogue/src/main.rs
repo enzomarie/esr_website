@@ -6,13 +6,13 @@ use sqlx::PgPool;
 struct Produit {
     id: i32,
     nom: String,
-    prix_centimes: i32,
+    prix: f64,
 }
 
 /// GET /produits : la liste des produits disponibles.
 async fn liste_produits(State(bdd): State<PgPool>) -> Result<Json<Vec<Produit>>, StatusCode> {
     let produits = sqlx::query_as::<_, Produit>(
-        "SELECT id, nom, prix_centimes FROM produits WHERE disponible ORDER BY nom",
+        "SELECT id, nom, prix FROM produits WHERE disponible ORDER BY nom",
     )
     .fetch_all(&bdd)
     .await

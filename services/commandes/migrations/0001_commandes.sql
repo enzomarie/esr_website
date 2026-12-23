@@ -12,6 +12,6 @@ CREATE TABLE commandes (
 CREATE TABLE lignes_commande (
     commande_id   INTEGER NOT NULL REFERENCES commandes(id) ON DELETE CASCADE,
     produit_nom   TEXT    NOT NULL,
-    prix_centimes INTEGER NOT NULL,
+    prix INTEGER NOT NULL,
     quantite      INTEGER NOT NULL CHECK (quantite > 0)
 );
